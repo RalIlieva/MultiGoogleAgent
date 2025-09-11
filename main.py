@@ -1,3 +1,4 @@
+## Check if correct
 # main.py — run the ADK dev UI or terminal chat from PyCharm
 import os, subprocess, sys
 
