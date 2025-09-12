@@ -41,7 +41,9 @@ ALLOWED_FUNCS = {
 
 
 def _eval_node(node: ast.AST) -> float:
-    """Recursively evaluate an AST node using allowed ops/functions."""
+    """
+    Recursively evaluate an AST node using allowed ops/functions.
+    """
     # Expression root
     if isinstance(node, ast.Expression):
         return _eval_node(node.body)
