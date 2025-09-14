@@ -176,7 +176,10 @@ def wiki_search(query: str) -> Dict[str, Any]:
 
         title = hits[0].get("title")
         if not title:
-            return {"status": "error", "message": "Search returned no title."}
+            return {
+                "status": "error",
+                "message": "Search returned no title."
+            }
 
         # 2) Fetch summary via the REST summary endpoint
         url_title = urllib.parse.quote(title, safe="")
