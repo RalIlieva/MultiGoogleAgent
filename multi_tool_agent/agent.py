@@ -169,7 +169,10 @@ def wiki_search(query: str) -> Dict[str, Any]:
         j = r.json()
         hits = j.get("query", {}).get("search", [])
         if not hits:
-            return {"status": "error", "message": f"No Wikipedia page found for '{query}'."}
+            return {
+                "status": "error",
+                "message": f"No Wikipedia page found for '{query}'."
+            }
 
         title = hits[0].get("title")
         if not title:
