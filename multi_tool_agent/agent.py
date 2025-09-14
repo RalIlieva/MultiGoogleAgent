@@ -159,7 +159,12 @@ def wiki_search(query: str) -> Dict[str, Any]:
             "srlimit": 1,
             "format": "json",
         }
-        r = requests.get(WIKIPEDIA_API_SEARCH, params=params, headers=HEADERS, timeout=8)
+        r = requests.get(
+            WIKIPEDIA_API_SEARCH,
+            params=params,
+            headers=HEADERS,
+            timeout=8
+        )
         if r.status_code != 200:
             return {
                 "status": "error",
