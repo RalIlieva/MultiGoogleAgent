@@ -161,7 +161,10 @@ def wiki_search(query: str) -> Dict[str, Any]:
         }
         r = requests.get(WIKIPEDIA_API_SEARCH, params=params, headers=HEADERS, timeout=8)
         if r.status_code != 200:
-            return {"status": "error", "message": f"Wikipedia search failed (HTTP {r.status_code})."}
+            return {
+                "status": "error",
+                "message": f"Wikipedia search failed (HTTP {r.status_code})."
+            }
 
         j = r.json()
         hits = j.get("query", {}).get("search", [])
