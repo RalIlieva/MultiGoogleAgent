@@ -203,7 +203,13 @@ def wiki_search(query: str) -> Dict[str, Any]:
 
         jd = s.json()
         summary = jd.get("extract") or ""
-        page_url = jd.get("content_urls", {}).get("desktop", {}).get("page") or f"https://en.wikipedia.org/wiki/{url_title}"
+        page_url = jd.get(
+            "content_urls", {}
+        ).get(
+            "desktop", {}
+        ).get(
+            "page"
+        ) or f"https://en.wikipedia.org/wiki/{url_title}"
 
         result = {"status": "success", "title": title, "summary": summary, "url": page_url}
         _cache_set(qkey, result)
