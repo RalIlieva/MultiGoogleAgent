@@ -1,5 +1,5 @@
 .venv/
-.env
+multi_tool_agent/.env
 __pycache__/
 *.py[cod]
 *.egg-info/
