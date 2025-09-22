@@ -1,4 +1,5 @@
 # tests/test_agent.py
+
 import json
 import time
 from unittest.mock import (
@@ -21,7 +22,7 @@ class FakeResponse:
         return self._json
 
 
-# ---------------- Tests for safe_calculate ----------------
+# --------- Tests for safe_calculate -----------
 @pytest.mark.parametrize(
     "expr, expected",
     [
@@ -57,7 +58,7 @@ def test_safe_calculate_disallowed_function():
     assert "Could not evaluate" in res["message"]
 
 
-# ---------------- Tests for wiki_search (mocking requests.get) ----------------
+# ----------- Tests for wiki_search (mocking requests.get) ------------
 def test_wiki_search_success(monkeypatch):
     # Prepare the fake responses for two calls:
     # 1) action=query search -> returns a title
@@ -147,7 +148,7 @@ def test_wiki_search_cache(monkeypatch):
     assert mock_get.call_count == 2  # still only search+summary once
 
 
-# ---------------- Optional: small integration style test for calculator + wiki interplay ----------------
+# --------- Optional: small integration style test for calculator + wiki interplay ------------
 def test_agent_tools_exist():
     # sanity check: ADK agent has both tools registered
     assert hasattr(ag, "root_agent")
