@@ -22,7 +22,7 @@ class FakeResponse:
         return self._json
 
 
-# --------- Tests for safe_calculate -----------
+# Tests for safe_calculate
 @pytest.mark.parametrize(
     "expr, expected",
     [
