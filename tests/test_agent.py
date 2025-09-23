@@ -58,7 +58,7 @@ def test_safe_calculate_disallowed_function():
     assert "Could not evaluate" in res["message"]
 
 
-# ----------- Tests for wiki_search (mocking requests.get) ------------
+# Tests for wiki_search (mocking requests.get)
 def test_wiki_search_success(monkeypatch):
     # Prepare the fake responses for two calls:
     # 1) action=query search -> returns a title
