@@ -148,7 +148,7 @@ def test_wiki_search_cache(monkeypatch):
     assert mock_get.call_count == 2  # still only search+summary once
 
 
-# --------- Optional: small integration style test for calculator + wiki interplay ------------
+# Optional: small integration style test for calculator + wiki interplay
 def test_agent_tools_exist():
     # sanity check: ADK agent has both tools registered
     assert hasattr(ag, "root_agent")
