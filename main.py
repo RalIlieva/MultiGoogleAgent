@@ -9,7 +9,10 @@ def run_agent():
     Equivalent to running `adk web` in the terminal.
     """
     try:
-        subprocess.run([sys.executable, "-m", "google.adk.cli", "web"], check=True)
+        subprocess.run(
+            [sys.executable, "-m", "google.adk.cli", "web"],
+            check=True
+        )
     except subprocess.CalledProcessError as e:
         print("Error while running ADK web server:", e)
 
