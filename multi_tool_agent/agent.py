@@ -25,7 +25,9 @@ from google.adk.agents import Agent
 logger = logging.getLogger("calc_wiki_agent")
 if not logger.handlers:
     handler = logging.StreamHandler()
-    formatter = logging.Formatter("%(asctime)s %(levelname)s %(name)s - %(message)s")
+    formatter = logging.Formatter(
+        "%(asctime)s %(levelname)s %(name)s - %(message)s"
+    )
     handler.setFormatter(formatter)
     logger.addHandler(handler)
 logger.setLevel(logging.INFO)
@@ -128,13 +130,20 @@ def safe_calculate(expression: str) -> Dict[str, Any]:
         node = ast.parse(expr, mode="eval")
         result = _eval_node(node)
         logger.info("Calculated expression=%s result=%s", expression, result)
-        return {"status": "success", "result": result, "report": f"{expression} = {result}"}
+        return {
+            "status": "success",
+            "result": result,
+            "report": f"{expression} = {result}"
+        }
     except ZeroDivisionError:
         logger.warning("Division by zero in expression=%s", expression)
         return {"status": "error", "message": "Division by zero."}
     except Exception as e:
         logger.exception("Could not evaluate expression: %s", expression)
-        return {"status": "error", "message": f"Could not evaluate expression: {e}"}
+        return {
+            "status": "error",
+            "message": f"Could not evaluate expression: {e}"
+        }
 
 
 # ---------------- Requests session with retries ----------------
@@ -197,11 +206,13 @@ class TTLCache:
 
 WIKI_CACHE = TTLCache(maxsize=512, ttl_seconds=60 * 60)  # 1 hour TTL
 
+
 # ---------------- Compatibility shim for tests ----------------
 class _CompatCache:
     """Provide a minimal .clear() API expected by older tests."""
     def clear(self) -> None:
         WIKI_CACHE.clear()
+
 
 # module-level variable named `_wiki_cache` kept for test compatibility
 _wiki_cache = _CompatCache()
@@ -211,7 +222,8 @@ _wiki_cache = _CompatCache()
 WIKIPEDIA_API_SEARCH = "https://en.wikipedia.org/w/api.php"
 WIKIPEDIA_SUMMARY = "https://en.wikipedia.org/api/rest_v1/page/summary/{}"
 
-# Replace contact@example.com with an address you control or remove the email part
+# To replace contact@example.com with an address you control or
+# remove the email part
 USER_AGENT = "CalcWikiAgent/1.0 (contact: contact@example.com)"
 HEADERS = {"User-Agent": USER_AGENT}
 
@@ -241,16 +253,30 @@ def wiki_search(query: str) -> Dict[str, Any]:
             "format": "json",
         }
         # use requests.get so tests that patch requests.get work
-        r = requests.get(WIKIPEDIA_API_SEARCH, params=params, headers=HEADERS, timeout=8)
+        r = requests.get(
+            WIKIPEDIA_API_SEARCH,
+            params=params,
+            headers=HEADERS,
+            timeout=8
+        )
         if r.status_code != 200:
-            logger.warning("Wikipedia search HTTP %s for query=%s", r.status_code, query)
-            return {"status": "error", "message": f"Wikipedia search failed (HTTP {r.status_code})."}
+            logger.warning(
+                "Wikipedia search HTTP %s for query=%s",
+                r.status_code, query
+            )
+            return {
+                "status": "error",
+                "message": f"Wikipedia search failed (HTTP {r.status_code})."
+            }
 
         j = r.json()
         hits = j.get("query", {}).get("search", [])
         if not hits:
             logger.info("No wiki hit for query=%s", query)
-            return {"status": "error", "message": f"No Wikipedia page found for '{query}'."}
+            return {
+                "status": "error",
+                "message": f"No Wikipedia page found for '{query}'."
+            }
 
         title = hits[0].get("title")
         if not title:
@@ -258,7 +284,11 @@ def wiki_search(query: str) -> Dict[str, Any]:
 
         # 2) fetch summary (requests.get so tests can patch)
         url_title = urllib.parse.quote(title, safe="")
-        s = requests.get(WIKIPEDIA_SUMMARY.format(url_title), headers=HEADERS, timeout=8)
+        s = requests.get(
+            WIKIPEDIA_SUMMARY.format(url_title),
+            headers=HEADERS,
+            timeout=8
+        )
         if s.status_code != 200:
             # fallback to canonical page URL but report error status
             page_url = f"https://en.wikipedia.org/wiki/{url_title}"
@@ -269,13 +299,20 @@ def wiki_search(query: str) -> Dict[str, Any]:
                 "url": page_url,
             }
             WIKI_CACHE.set(qkey, result)
-            logger.warning("Summary fetch failed for title=%s HTTP=%s", title, s.status_code)
+            logger.warning(
+                "Summary fetch failed for title=%s HTTP=%s",
+                title, s.status_code
+            )
             return result
 
         jd = s.json()
         summary = jd.get("extract") or ""
         page_url = jd.get(
-            "content_urls", {}).get("desktop", {}).get("page") or f"https://en.wikipedia.org/wiki/{url_title}"
+            "content_urls", {}).get(
+            "desktop", {}
+        ).get(
+            "page"
+        ) or f"https://en.wikipedia.org/wiki/{url_title}"
 
         result = {
             "status": "success",
