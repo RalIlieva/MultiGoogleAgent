@@ -274,15 +274,24 @@ def wiki_search(query: str) -> Dict[str, Any]:
 
         jd = s.json()
         summary = jd.get("extract") or ""
-        page_url = jd.get("content_urls", {}).get("desktop", {}).get("page") or f"https://en.wikipedia.org/wiki/{url_title}"
+        page_url = jd.get(
+            "content_urls", {}).get("desktop", {}).get("page") or f"https://en.wikipedia.org/wiki/{url_title}"
 
-        result = {"status": "success", "title": title, "summary": summary, "url": page_url}
+        result = {
+            "status": "success",
+            "title": title,
+            "summary": summary,
+            "url": page_url
+        }
         WIKI_CACHE.set(qkey, result)
         logger.info("Wiki success for query=%s -> title=%s", qkey, title)
         return result
     except requests.exceptions.RequestException as re:
         logger.exception("Network error calling Wikipedia for query=%s", query)
-        return {"status": "error", "message": f"Network error when calling Wikipedia: {re}"}
+        return {
+            "status": "error",
+            "message": f"Network error when calling Wikipedia: {re}"
+        }
     except Exception as e:
         logger.exception("Unexpected error in wiki_search for query=%s", query)
         return {"status": "error", "message": str(e)}
@@ -292,9 +301,11 @@ def wiki_search(query: str) -> Dict[str, Any]:
 root_agent = Agent(
     name="calc_wiki_agent",
     model="gemini-2.0-flash",
-    description="Agent that evaluates math expressions safely and fetches Wikipedia summaries (robust).",
+    description="Agent that evaluates math expressions safely and "
+                "fetches Wikipedia summaries (robust).",
     instruction=(
-        "Be concise. Use the calculator tool for math expressions and the wiki_search tool for factual lookups. "
+        "Be concise. Use the calculator tool for math expressions and "
+        "the wiki_search tool for factual lookups. "
         "Prefer tools over inventing facts."
     ),
     tools=[safe_calculate, wiki_search],
