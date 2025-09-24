@@ -175,7 +175,9 @@ class TTLCache:
     def __init__(self, maxsize: int = 256, ttl_seconds: int = 3600):
         self.maxsize = maxsize
         self.ttl = ttl_seconds
-        self.store: "OrderedDict[str, tuple[Dict[str, Any], float]]" = OrderedDict()
+        self.store: "OrderedDict[" \
+                    "str, tuple[Dict[str, Any], float]" \
+                    "]" = OrderedDict()
 
     def get(self, key: str) -> Optional[Dict[str, Any]]:
         item = self.store.get(key)
@@ -294,7 +296,9 @@ def wiki_search(query: str) -> Dict[str, Any]:
             page_url = f"https://en.wikipedia.org/wiki/{url_title}"
             result = {
                 "status": "error",
-                "message": f"Could not fetch summary for '{title}' (HTTP {s.status_code}).",
+                "message": f"Could not fetch summary for '{title}' ("
+                           f"HTTP {s.status_code}"
+                           f").",
                 "title": title,
                 "url": page_url,
             }
