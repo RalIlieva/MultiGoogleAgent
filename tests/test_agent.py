@@ -1,8 +1,8 @@
 # tests/test_agent.py
-import json
-import time
+# import json
+# import time
 from unittest.mock import (
-    patch,
+    # patch,
     MagicMock
 )
 
@@ -62,11 +62,17 @@ def test_wiki_search_success(monkeypatch):
     # Prepare the fake responses for two calls:
     # 1) action=query search -> returns a title
     # 2) summary endpoint -> returns extract + content_urls
-    search_json = {"query": {"search": [{"title": "Python (programming language)"}]}}
+    search_json = {
+        "query": {"search": [{"title": "Python (programming language)"}]}
+    }
     summary_json = {
-        "extract": "Python is a programming language that lets you work quickly.",
+        "extract": "Python is a programming language that "
+                   "lets you work quickly.",
         "content_urls": {
-            "desktop": {"page": "https://en.wikipedia.org/wiki/Python_(programming_language)"}},
+            "desktop": {
+                "page": "https://en.wikipedia.org/wiki/Python_(programming_language)"
+            }
+        },
     }
 
     responses = [
