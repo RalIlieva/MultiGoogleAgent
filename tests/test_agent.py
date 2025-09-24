@@ -70,7 +70,8 @@ def test_wiki_search_success(monkeypatch):
                    "lets you work quickly.",
         "content_urls": {
             "desktop": {
-                "page": "https://en.wikipedia.org/wiki/Python_(programming_language)"
+                "page": "https://en.wikipedia.org/wiki/"
+                        "Python_(programming_language)"
             }
         },
     }
